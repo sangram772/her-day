@@ -1,0 +1,152 @@
+/* Body and glow background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffc0cb;
+}
+
+#glowBackground {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,182,193,0.2) 0%, rgba(255,105,180,0.05) 100%);
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 0.2; }
+    25% { opacity: 0.4; }
+    50% { opacity: 0.15; }
+    75% { opacity: 0.35; }
+}
+
+/* Welcome screen */
+.welcome-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+#welcomeBtn {
+    padding: 15px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: #ff2e63;
+    color: #fff;
+    transition: 0.3s;
+    margin-top: 30px;
+}
+
+#welcomeBtn:hover {
+    background: #ff1744;
+}
+
+/* Floating letters */
+.floating-letter {
+    position: absolute;
+    font-size: 30px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 8px rgba(255,105,180,0.7);
+    pointer-events: none;
+}
+
+/* Main content */
+.main-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hidden { display: none; }
+
+#loveNote {
+    font-size: 24px;
+    color: #fff;
+    margin: 30px auto;
+    max-width: 600px;
+    text-shadow: 1px 1px 10px rgba(255, 105, 180, 0.7);
+}
+
+#surpriseBtn {
+    padding: 12px 25px;
+    font-size: 20px;
+    border-radius: 25px;
+    border: none;
+    background: #ff2e63;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+#surpriseBtn:hover {
+    background: #ff1744;
+}
+
+#cakeContainer img {
+    width: 200px;
+    margin-top: 20px;
+    animation: cakeAppear 1s ease-in-out forwards;
+}
+
+@keyframes cakeAppear {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Balloons and ribbons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 50px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: red;
+    animation: floatUp 6s linear forwards;
+}
+
+.ribbon {
+    position: absolute;
+    bottom: -100px;
+    width: 4px;
+    height: 80px;
+    background: linear-gradient(to bottom, #ff69b4, #ff1493);
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+}
+/* Cake floating animation */
+#cakeContainer img {
+    width: 200px;
+    margin-top: 20px;
+    position: relative;
+    animation: cakeFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes cakeFloat {
+    0% { transform: translateY(0) scale(0.9); opacity: 0.8; }
+    50% { transform: translateY(-20px) scale(1); opacity: 1; }
+    100% { transform: translateY(0) scale(0.9); opacity: 0.8; }
+}
